@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sana Özel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: black;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            border-radius: 22px;
+            padding: 40px 30px;
+            text-align: center;
+            width: 90%;
+            max-width: 360px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        h1 {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .btn {
+            margin-top: 25px;
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #6a85ff, #8fd3f4);
+            color: black;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 10px 30px rgba(120, 150, 255, 0.5);
+        }
+
+        .small {
+            margin-top: 18px;
+            font-size: 12px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="stars"></canvas>
+
+    <div class="box">
+        <!-- BURAYA İSMİNİ YAZ -->
+        <h1>bej</h1>
+
+        <p>
+            <br>
+            sen buradaysan,<br>
+            yap birşey görelim.
+        </p>
+
+        <!-- BURAYA INSTAGRAM LİNKİNİ YAZ -->
+        <button class="btn" onclick="window.location.href='https://www.instagram.com/ozgurcan.sn'">
+            İsteyen yapar birşeyler..
+        </button>
+
+        <div class="small">
+            İstek at, takip ediyorsan çık tekrar at.
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById("stars");
+        const ctx = canvas.getContext("2d");
+
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+
+        const stars = Array.from({ length: 120 }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.5,
+            s: Math.random() * 0.5 + 0.2
+        }));
+
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "white";
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+                ctx.fill();
+                star.y += star.s;
+                if (star.y > h) star.y = 0;
+            });
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+
+        window.addEventListener("resize", () => {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        });
+    </script>
+
+</body>
+
+</html>
